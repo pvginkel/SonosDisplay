@@ -24,8 +24,9 @@ kc project lint
 
 - `build` ends with the image size against its 2.5 MiB limit. Record the size; a slice that adds
   more than about 100 KB says why in its close-out.
-- `test` writes `build-sim/screens/<scene>.png`, one per scene. A missing scene, an LVGL warning or
-  an ESP-IDF include in `main/ui/` fails it.
+- `test` runs the firmware build first, the same `idf.py build` as `build`, then writes
+  `build-sim/screens/<scene>.png`, one per scene. A firmware that does not compile or fit, a
+  missing scene, an LVGL warning or an ESP-IDF include in `main/ui/` fails it.
 - `lint` runs `arch-validate` (it needs outbound HTTPS; exit 2 is the service unreachable, not an
   invalid model) and clang-format.
 

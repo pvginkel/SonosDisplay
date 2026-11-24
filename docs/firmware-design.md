@@ -1178,7 +1178,10 @@ both are on.
 `.kubecoder/project.yaml`:
 
 - `build`: `cexec esp-idf idf.py build`
-- `test`: `cexec native sh -c 'cmake -S sim -B build-sim -G Ninja && cmake --build build-sim && build-sim/render --all --out build-sim/screens'`
+- `test`: two commands. First `cexec esp-idf idf.py build`, the firmware build `build` runs, into
+  `build/`, so that the dev workflow's per-phase gate, which is `test` and `lint`, compiles
+  `main/backend/`, `main/board/` and `Application.cpp` too. Then
+  `cexec native sh -c 'cmake -S sim -B build-sim -G Ninja && cmake --build build-sim && build-sim/render --all --out build-sim/screens'`.
 - `lint`: `clang-format --dry-run --Werror` over `main/` and `sim/`, leaving out `main/ui/fonts/`,
   in the `native` sidecar, as PaperClock does.
 

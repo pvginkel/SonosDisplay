@@ -29,8 +29,8 @@ before making it.
 ## Gates
 
 - `kc project build`: `idf.py build`; fails past a 2.5 MiB image.
-- `kc project test`: renders every scene in `sim/scenes.cpp` to `build-sim/screens/<scene>.png`.
-  Read the PNGs a change touches. A single scene: `build-sim/render <scene> --out build-sim/screens`.
+- `kc project test`: the firmware build (`idf.py build`, as `build`), then renders every scene in
+  `sim/scenes.cpp` to `build-sim/screens/<scene>.png`. Read the PNGs a change touches. A single scene: `build-sim/render <scene> --out build-sim/screens`.
 - `kc project lint`: `arch-validate` and clang-format.
 - Fonts: `cexec frontend tools/fonts/generate.sh`; the output is committed.
 

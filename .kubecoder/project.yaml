@@ -19,12 +19,17 @@ projects:
     # when build/sonos_display.bin passes 2.5 MiB (tools/check-image-size.cmake).
     build: cexec esp-idf idf.py build
 
-    # sim/: main/ui/ against LVGL 9.2.2 natively, every scene rendered to
-    # build-sim/screens/<scene>.png. It fails on an ESP-IDF include in main/ui/ or main/api/,
-    # an LVGL assertion, an LVGL warning, or a scene whose fixture or touch does not do what the
-    # scene says. Jenkins does not run it: its firmware job has the ESP-IDF container only. A
-    # slice that changes a screen reads the PNGs it changed.
-    test: cexec native sh -c 'cmake -S sim -B build-sim -G Ninja && cmake --build build-sim && build-sim/render --all --out build-sim/screens'
+    test:
+      # The firmware build first, the same command as `build`, into build/: the dev workflow's
+      # per-phase gate is test and lint, and without it main/backend/, main/board/ and
+      # Application.cpp would first compile in the loop-tail sweep (SDSP-28).
+      - cexec esp-idf idf.py build
+      # sim/: main/ui/ against LVGL 9.2.2 natively, every scene rendered to
+      # build-sim/screens/<scene>.png. It fails on an ESP-IDF include in main/ui/ or main/api/,
+      # an LVGL assertion, an LVGL warning, or a scene whose fixture or touch does not do what
+      # the scene says. Jenkins does not run it: its firmware job has the ESP-IDF container only.
+      # A slice that changes a screen reads the PNGs it changed.
+      - cexec native sh -c 'cmake -S sim -B build-sim -G Ninja && cmake --build build-sim && build-sim/render --all --out build-sim/screens'
 
     lint:
       # The architecture-as-code artifact validator, exactly as Jenkinsfile.architecture runs
