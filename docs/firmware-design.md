@@ -1177,8 +1177,12 @@ both are on.
 
 `.kubecoder/project.yaml`:
 
-- `build`: `cexec esp-idf idf.py build`
-- `test`: two commands. First `cexec esp-idf idf.py build`, the firmware build `build` runs, into
+- `build`: `cexec esp-idf sh -c 'rm -f build/sdkconfig && idf.py -D SDKCONFIG=build/sdkconfig build'`.
+  It builds from the `sdkconfig.defaults` files, as CI's clean checkout does: idf.py applies them
+  only to options an existing `sdkconfig` does not list, so a kept one goes stale when a defaults
+  file changes. The `sdkconfig` lives in `build/` and is dropped before every build; the
+  gitignored one in the tree is not read.
+- `test`: two commands. First the firmware build `build` runs, the same command, into
   `build/`, so that the dev workflow's per-phase gate, which is `test` and `lint`, compiles
   `main/backend/`, `main/board/` and `Application.cpp` too. Then
   `cexec native sh -c 'cmake -S sim -B build-sim -G Ninja && cmake --build build-sim && build-sim/render --all --out build-sim/screens'`.

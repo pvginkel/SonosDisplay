@@ -17,13 +17,19 @@ projects:
     # What CI runs (espFirmware.build: `/opt/esp/entrypoint.sh idf.py build`). The sidecar
     # applies that wrapper to every command itself, so it is not spelled here. The build fails
     # when build/sonos_display.bin passes 2.5 MiB (tools/check-image-size.cmake).
-    build: cexec esp-idf idf.py build
+    # It builds from the sdkconfig.defaults files, as CI's clean checkout does (SDSP-29): idf.py
+    # applies them only to options an existing sdkconfig does not list, so a kept one goes stale
+    # when a defaults file changes. The sdkconfig lives in build/ and is dropped before every
+    # build; the gitignored sdkconfig in the tree is not read. The regenerated header is written
+    # only when it changed, so an unchanged configuration costs a CMake run, not a rebuild.
+    build: cexec esp-idf sh -c 'rm -f build/sdkconfig && idf.py -D SDKCONFIG=build/sdkconfig build'
 
     test:
       # The firmware build first, the same command as `build`, into build/: the dev workflow's
       # per-phase gate is test and lint, and without it main/backend/, main/board/ and
-      # Application.cpp would first compile in the loop-tail sweep (SDSP-28).
-      - cexec esp-idf idf.py build
+      # Application.cpp would first compile in the loop-tail sweep (SDSP-28). From the defaults,
+      # as `build` explains (SDSP-29).
+      - cexec esp-idf sh -c 'rm -f build/sdkconfig && idf.py -D SDKCONFIG=build/sdkconfig build'
       # sim/: main/ui/ against LVGL 9.2.2 natively, every scene rendered to
       # build-sim/screens/<scene>.png. It fails on an ESP-IDF include in main/ui/ or main/api/,
       # an LVGL assertion, an LVGL warning, or a scene whose fixture or touch does not do what
