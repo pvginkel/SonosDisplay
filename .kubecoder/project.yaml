@@ -10,7 +10,7 @@ projects:
     # takes one name and this is the main build.
     jenkins: Firmware/SonosDisplay
 
-    # No setup: the toolchains live in the sidecars, ../esp-libs is mounted by the environment,
+    # No setup: the toolchains live in the sidecars, ../esp-libs is cloned by the environment,
     # `idf.py build` downloads the managed components into managed_components/ on the first
     # build, and sim/'s configure downloads LVGL 9.2.2 into build-sim/_deps/.
 

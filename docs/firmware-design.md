@@ -1189,7 +1189,7 @@ both are on.
 - `lint`: `clang-format --dry-run --Werror` over `main/` and `sim/`, leaving out `main/ui/fonts/`,
   in the `native` sidecar, as PaperClock does.
 
-`.kubecoder/config.yaml` declares `esp-libs` as a shared repository beside this one, and the
+`.kubecoder/config.yaml` declares `esp-libs` as a repository beside this one, and the
 toolchains `esp-idf`, `native` and `frontend`. The last is only for regenerating fonts
 (section 7).
 

@@ -6,9 +6,8 @@ repos:
   # ../../esp-libs/<component> path dependencies, so the checkout has to sit beside
   # this repo — the same layout the Jenkinsfile arranges by cloning esp-libs next to
   # SonosDisplay. Without it the build stops at CMake configure with a missing
-  # component path. Shared and read-only: nothing here writes into it.
+  # component path. Read-only: nothing here writes into it.
   - url: https://github.com/pvginkel/esp-libs
-    shared: true
   # The spec repo of the dev workflow: slices, plans and each run's state. .aiworkflowrc names it
   # as ../SonosDisplaySpecs. Shared, so every environment of the project sees one spec tree.
   - url: https://github.com/pvginkel/SonosDisplaySpecs
